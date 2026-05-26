@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Smith v Fonterra — The Case They Tried to Kill</title>
+<link href="assets/style_513bd840.css" rel="stylesheet"/>
+<style>
+        :root {
+            --black: #0a0a0a;
+            --white: #f5f2ed;
+            --cream: #ebe6de;
+            --accent: #e63312;
+            --accent-dark: #c42a0e;
+            --muted: #8a8479;
+            --border: #d4cfc6;
+            --highlight: #fff3cd;
+            --tag-bg: #1a1a1a;
+            --tag-text: #f5f2ed;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--white);
+            color: var(--black);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ─── TOP BAR ─── */
+        .topbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2.5rem;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(20px);
+            transition: transform 0.3s ease;
+        }
+
+        .topbar-logo {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .topbar-logo span {
+            color: var(--accent);
+        }
+
+        .topbar-tag {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            background: var(--accent);
+            color: white;
+            padding: 0.35rem 0.8rem;
+            border-radius: 100px;
+        }
+
+        /* ─── HERO ─── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2rem 2.5rem 4rem;
+            padding-top: 6rem;
+            position: relative;
+        }
+
+        .hero-eyebrow {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .hero-eyebrow::before {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        .hero h1 {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(3rem, 8vw, 7.5rem);
+            line-height: 0.95;
+            font-weight: 400;
+            max-width: 900px;
+            margin-bottom: 2rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        .hero-sub {
+            font-size: 1.15rem;
+            max-width: 580px;
+            color: var(--muted);
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        .hero-meta {
+            display: flex;
+            gap: 2rem;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .hero-meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .hero-meta-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.6rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .hero-meta-value {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        /* ─── SCROLL INDICATOR ─── */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            right: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            animation: bob 2s ease-in-out infinite;
+        }
+
+        .scroll-indicator span {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.6rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--muted);
+            writing-mode: vertical-rl;
+        }
+
+        .scroll-indicator::after {
+            content: '';
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--muted), transparent);
+        }
+
+        @keyframes bob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(8px); }
+        }
+
+        /* ─── STAT BANNER ─── */
+        .stat-banner {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            border-top: 1px solid var(--black);
+            border-bottom: 1px solid var(--black);
+        }
+
+        .stat-item {
+            padding: 2.5rem 2rem;
+            text-align: center;
+            border-right: 1px solid var(--border);
+        }
+
+        .stat-item:last-child {
+            border-right: none;
+        }
+
+        .stat-number {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 400;
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.6rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        /* ─── SECTIONS ─── */
+        .section {
+            padding: 6rem 2.5rem;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: 3rem;
+        }
+
+        .section-number {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-number::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .section-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(2rem, 4.5vw, 3.5rem);
+            font-weight: 400;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+
+        .section-intro {
+            font-size: 1.1rem;
+            color: var(--muted);
+            max-width: 640px;
+            line-height: 1.8;
+            margin-top: 1.5rem;
+            font-weight: 300;
+        }
+
+        /* ─── ACCORDIONS ─── */
+        .accordion-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .accordion {
+            border-top: 1px solid var(--border);
+        }
+
+        .accordion:last-child {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .accordion-trigger {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+            background: none;
+            border: none;
+            cursor: pointer;
+            text-align: left;
+            font-family: 'Space Grotesk', sans-serif;
+            gap: 2rem;
+            transition: all 0.2s ease;
+        }
+
+        .accordion-trigger:hover {
+            padding-left: 0.5rem;
+        }
+
+        .accordion-trigger-left {
+            display: flex;
+            align-items: baseline;
+            gap: 1.5rem;
+            flex: 1;
+        }
+
+        .accordion-idx {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--muted);
+            letter-spacing: 0.1em;
+            min-width: 24px;
+        }
+
+        .accordion-label {
+            font-size: 1.2rem;
+            font-weight: 500;
+            line-height: 1.3;
+        }
+
+        .accordion-tag {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.55rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            background: var(--tag-bg);
+            color: var(--tag-text);
+            padding: 0.25rem 0.6rem;
+            border-radius: 100px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .accordion-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .accordion-icon::before,
+        .accordion-icon::after {
+            content: '';
+            position: absolute;
+            background: var(--black);
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-icon::before {
+            width: 12px;
+            height: 1.5px;
+        }
+
+        .accordion-icon::after {
+            width: 1.5px;
+            height: 12px;
+        }
+
+        .accordion.active .accordion-icon {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .accordion.active .accordion-icon::before,
+        .accordion.active .accordion-icon::after {
+            background: white;
+        }
+
+        .accordion.active .accordion-icon::after {
+            transform: rotate(90deg);
+        }
+
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .accordion-content {
+            padding: 0 0 2rem 3.1rem;
+            font-size: 1rem;
+            line-height: 1.85;
+            color: #3a3733;
+        }
+
+        .accordion-content p {
+            margin-bottom: 1rem;
+        }
+
+        .accordion-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .accordion-content strong {
+            font-weight: 600;
+            color: var(--black);
+        }
+
+        .accordion-content ul {
+            list-style: none;
+            padding: 0;
+            margin: 0.5rem 0 1rem;
+        }
+
+        .accordion-content ul li {
+            padding: 0.4rem 0 0.4rem 1.5rem;
+            position: relative;
+        }
+
+        .accordion-content ul li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* ─── CALLOUT / QUOTE ─── */
+        .callout {
+            margin: 4rem 0;
+            padding: 3rem;
+            background: var(--black);
+            color: var(--white);
+            position: relative;
+        }
+
+        .callout::before {
+            content: '"';
+            font-family: 'Instrument Serif', serif;
+            font-size: 8rem;
+            position: absolute;
+            top: -1rem;
+            left: 2rem;
+            color: var(--accent);
+            line-height: 1;
+            opacity: 0.6;
+        }
+
+        .callout blockquote {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(1.4rem, 3vw, 2rem);
+            line-height: 1.4;
+            font-weight: 400;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .callout cite {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent);
+            font-style: normal;
+        }
+
+        /* ─── TIMELINE ─── */
+        .timeline {
+            position: relative;
+            padding-left: 3rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: var(--border);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2rem;
+            padding-left: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -3rem;
+            top: 0.5rem;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--white);
+            border: 2px solid var(--border);
+            z-index: 1;
+        }
+
+        .timeline-item.highlight::before {
+            background: var(--accent);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(230, 51, 18, 0.15);
+        }
+
+        .timeline-year {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-text {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: #3a3733;
+        }
+
+        .timeline-text strong {
+            color: var(--black);
+        }
+
+        /* ─── FULL-WIDTH DIVIDER ─── */
+        .divider {
+            width: 100%;
+            padding: 5rem 2.5rem;
+            background: var(--cream);
+            text-align: center;
+        }
+
+        .divider-text {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            font-weight: 400;
+            line-height: 1.3;
+            max-width: 700px;
+            margin: 0 auto;
+            letter-spacing: -0.01em;
+        }
+
+        .divider-text em {
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        /* ─── IMPACT GRID ─── */
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .impact-card {
+            padding: 2rem;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .impact-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .impact-card-number {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2.5rem;
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .impact-card-title {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .impact-card-desc {
+            font-size: 0.9rem;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        /* ─── FOOTER ─── */
+        .footer {
+            padding: 4rem 2.5rem;
+            border-top: 1px solid var(--black);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-left {
+            max-width: 400px;
+        }
+
+        .footer-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-text {
+            font-size: 0.85rem;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .footer-right {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--muted);
+            text-align: right;
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 6rem 1.5rem 3rem;
+            }
+
+            .section {
+                padding: 4rem 1.5rem;
+            }
+
+            .stat-banner {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stat-item:nth-child(2) {
+                border-right: none;
+            }
+
+            .stat-item:nth-child(1),
+            .stat-item:nth-child(2) {
+                border-bottom: 1px solid var(--border);
+            }
+
+            .hero-meta {
+                flex-wrap: wrap;
+            }
+
+            .impact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .accordion-content {
+                padding-left: 0;
+            }
+
+            .accordion-trigger-left {
+                gap: 1rem;
+            }
+
+            .accordion-tag {
+                display: none;
+            }
+
+            .topbar {
+                padding: 1rem 1.5rem;
+            }
+
+            .footer {
+                padding: 3rem 1.5rem;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .footer-right {
+                text-align: left;
+            }
+
+            .callout {
+                padding: 2.5rem 1.5rem;
+            }
+
+            .scroll-indicator {
+                display: none;
+            }
+
+            .divider {
+                padding: 4rem 1.5rem;
+            }
+        }
+
+        /* ─── REVEAL ANIMATION ─── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+<script>
+                window.load_data_from_csv = (filename) => {
+                    // Implementation needed when code is downloaded
+                };
+
+                window.save_data_to_csv = (filename, data) => {
+                    // Implementation needed when code is downloaded
+                };
+
+                window.call_llm = (system_prompt, user_messages, json_fields) => {
+                    // Implementation needed when code is downloaded
+                };
+            </script></head>
+<body>
+<!-- TOP BAR -->
+<nav class="topbar">
+<div class="topbar-logo">Case <span>File</span> — Aotearoa</div>
+<div class="topbar-tag">Ongoing Investigation</div>
+</nav>
+<!-- HERO -->
+<section class="hero">
+<div class="hero-eyebrow">Smith v Fonterra</div>
+<h1>The Case They Tried to <em>Kill</em></h1>
+<p class="hero-sub">
+            One iwi leader. Seven corporations. A unanimous Supreme Court victory. 
+            Then the government changed the law to shut it down — after secret lobbying 
+            from the very companies being sued.
+        </p>
+<div class="hero-meta">
+<div class="hero-meta-item">
+<span class="hero-meta-label">Filed</span>
+<span class="hero-meta-value">2019</span>
+</div>
+<div class="hero-meta-item">
+<span class="hero-meta-label">Plaintiff</span>
+<span class="hero-meta-value">Mike Smith</span>
+</div>
+<div class="hero-meta-item">
+<span class="hero-meta-label">Defendants</span>
+<span class="hero-meta-value">7 Major Emitters</span>
+</div>
+<div class="hero-meta-item">
+<span class="hero-meta-label">Status</span>
+<span class="hero-meta-value" style="color: var(--accent);">Blocked by Legislation</span>
+</div>
+</div>
+<div class="scroll-indicator">
+<span>Scroll</span>
+</div>
+</section>
+<!-- STATS -->
+<div class="stat-banner">
+<div class="stat-item reveal">
+<div class="stat-number">7</div>
+<div class="stat-label">Years in<br/>the courts</div>
+</div>
+<div class="stat-item reveal">
+<div class="stat-number">⅓</div>
+<div class="stat-label">of NZ's emissions<br/>from defendants</div>
+</div>
+<div class="stat-item reveal">
+<div class="stat-number">5–0</div>
+<div class="stat-label">Unanimous Supreme<br/>Court ruling</div>
+</div>
+<div class="stat-item reveal">
+<div class="stat-number">2</div>
+<div class="stat-label">Secret briefing notes<br/>hand-delivered to PMO</div>
+</div>
+</div>
+<!-- SECTION 1: THE CASE -->
+<section class="section">
+<div class="section-header reveal">
+<div class="section-number">01 — The Case</div>
+<h2 class="section-title">A Māori elder takes on<br/>New Zealand's biggest polluters</h2>
+<p class="section-intro">
+                Mike Smith — Ngāpuhi and Ngāti Kahu elder, climate spokesperson for the Iwi Chairs Forum — 
+                filed a landmark tort claim against seven corporations collectively responsible for roughly 
+                one-third of Aotearoa's greenhouse gas emissions.
+            </p>
+</div>
+<div class="accordion-group">
+<div class="accordion reveal">
+<button aria-expanded="false" class="accordion-trigger">
+<div class="accordion-trigger-left">
+<span class="accordion-idx">01</span>
+<span class="accordion-label">Who is Mike Smith?</span>
+</div>
+<span class="accordion-tag">Background</span>
+<div class="accordion-icon"></div>
+</button>
+<div class="accordion-body">
+<div class="accordion-content">
+<p>Mike Smith (Michael John Smith) is a Ngāpuhi and Ngāti Kahu Māori elder and the climate change spokesperson for the <strong>Iwi Chairs Forum</strong>. He owns land in Northland that is being directly affected by climate change — including coastal erosion, flooding, and threats to culturally significant sites.</p>
+<p>He brought this case not for personal financial gain, but as a <strong>public interest action</strong> — aiming to establish that major emitters have a legal duty to reduce their greenhouse gas output.</p>
+</div>
+</div>
+</div>
+<div class="accordion reveal">
+<button aria-expanded="false" class="accordion-trigger">
+<div class="accordion-trigger-left">
+<span class="accordion-idx">02</span>
+<span class="accordion-label">The seven defendants</span>
+</div>
+<span class="accordion-tag">Corporations</span>
+<div class="accordion-icon"></div>
+</button>
+<div class="accordion-body">
+<div class="accordion-content">
+<p>The companies collectively account for roughly <strong>one-third of New Zealand's total emissions</strong>:</p>
+<ul>
+<li><strong>Fonterra Co-operative Group</strong> — NZ's dairy giant and largest company</li>
+<li><strong>Genesis Energy</strong> — major electricity generator</li>
+<li><strong>Z Energy</strong> — fuel retailer and distributor</li>
+<li><strong>New Zealand Steel</strong> — heavy industry</li>
+<li><strong>Dairy Holdings</strong> — large dairy farming operation</li>
+<li><strong>BT Mining</strong> — coal mining</li>
+<li><strong>Channel Infrastructure NZ</strong> — fuel infrastructure</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="accordion reveal">
+<button aria-expanded="false" class="accordion-trigger">
+<div class="accordion-trigger-left">
+<span class="accordion-idx">03</span>
+<span class="accordion-label">What was being claimed?</span>
+</div>
+<span class="accordion-tag">Legal Theory</span>
+<div class="accordion-icon"></div>
+</button>
+<div class="accordion-body">
+<div class="accordion-content">
+<p>Smith's case was built on three tort-based legal theories:</p>
+<ul>
+<li><strong>Public nuisance</strong> — the companies' emissions harm the public at large</li>
+<li><strong>Negligence</strong> — they had a duty of care they were breaching</li>
+<li><strong>A novel tort</strong> — a new cause of action arguing companies have a duty to cease contributing to climate system damage</li>
+</ul>
+<p>Crucially, <strong>Smith was not seeking monetary damages</strong>. This was a public interest case designed to establish legal liability and compel the companies to take meaningful action on reducing their emissions. The Supreme Court decision also notably incorporated <strong>Māori tikanga</strong> (customary law), particularly the concept of <strong>kaitiakitanga</strong> — guardianship of the natural environment.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 2: TIMELINE -->
+<section class="section">
+<div class="section-header reveal">
+<div class="section-number">02 — The Journey</div>
+<h2 class="section-title">Seven years through<br/>every level of court</h2>
+</div>
+<div class="timeline reveal">
+<div class="timeline-item">
+<div class="timeline-year">2019</div>
+<div class="timeline-text"><strong>Case filed</strong> in the High Court against seven major emitters.</div>
+</div>
+<div class="timeline-item">
+<div class="timeline-year">March 2020</div>
+<div class="timeline-text"><strong>High Court (partial win):</strong> Justice Wylie strikes out public nuisance and negligence claims but allows the novel tort claim to proceed.</div>
+</div>
+<div class="timeline-item">
+<div class="timeline-year">October 2021</div>
+<div class="timeline-text"><strong>Court of Appeal (total loss):</strong> All three claims struck out. Court rules climate response is best left to government, not courts.</div>
+</div>
+<div class="timeline-item">
+<div class="timeline-year">March 2022</div>
+<div class="timeline-text"><strong>Supreme Court grants leave</strong> to appeal — agreeing the case raises issues of public importance.</div>
+</div>
+<div class="timeline-item">
+<div class="timeline-year">August 2022</div>
+<div class="timeline-text"><strong>Supreme Court hearing</strong> takes place over three days with further submissions in September.</div>
+</div>
+<div class="timeline-item highlight">
+<div class="timeline-year">7 February 2024</div>
+<div class="timeline-text"><strong>Unanimous Supreme Court victory.</strong> All five justices rule the case can proceed. All three tort claims reinstated. Case sent back to the High Court for a full trial — a globally significant first.</div>
+</div>
+<div class="timeline-item">
+<div class="timeline-year">Mid-2024</div>
+<div class="timeline-text"><strong>Secret lobbying.</strong> Fonterra and Z Energy hand-deliver briefing notes to the Prime Minister's office proposing legislation to kill the case. (Not disclosed until May 2026.)</div>
+</div>
+<div class="timeline-item highlight">
+<div class="timeline-year">12 May 2026</div>
+<div class="timeline-text"><strong>Government announces retroactive law change</strong> to amend the Climate Change Response Act, blocking all tort claims for emissions damage — killing Smith's case.</div>
+</div>
+<div class="timeline-item highlight">
+<div class="timeline-year">24 May 2026</div>
+<div class="timeline-text"><strong>Secret lobbying exposed.</strong> Court-ordered discovery reveals the corporate briefing notes. PM's office claims no record exists.</div>
+</div>
+</div>
+</section>
+<!-- QUOTE CALLOUT -->
+<div class="callout reveal">
+<blockquote>If Parliament can cancel a live court case, then no legal claim is secure at all, once it becomes politically inconvenient.</blockquote>
+<cite>Mike Smith — Plaintiff</cite>
+</div>
+<!-- SECTION 3: THE INTERVENTION -->
+<section class="section">
+<div class="section-header reveal">
+<div class="section-number">03 — The Intervention</div>
+<h2 class="section-title">The government changes<br/>the law mid-case</h2>
+<p class="section-intro">
+                On 12 May 2026, Justice Minister Paul Goldsmith announced amendments to the Climate Change Response Act — 
+                retroactively applied to block all tort-based climate litigation, including Smith's Supreme Court-approved case.
+            </p>
+</div>
+<div class="accordion-group">
+<div class="accordion reveal">
+<button aria-expanded="false" class="accordion-trigger">
+<div class="accordion-trigger-left">
+<span class="accordion-idx">01</span>
+<span class="accordion-label">What the government said</span>
+</div>
+<span class="accordion-tag">Official Position</span>
+<div class="accordion-icon"></div>
+</button>
+<div class="accordion-body">
+<div class="accordion-content">
+<p>Justice Minister Paul Goldsmith argued the case was <strong>"creating uncertainty in business confidence"</strong> and that New Zealand already had a legal framework through the Climate Change Response Act and the Emissions Trading Scheme (ETS).</p>
+<p>"Our response to climate change is best managed by the government at a national level and not through piecemeal litigation in the courts."</p>
+<p>PM Christopher Luxon echoed this: "What you don't want would be a precedent where there's duplicating or a parallel system establishing massive amounts of uncertainty for businesses in New Zealand."</p>
+</div>
+</div>
+</div>
+<div class="accordion reveal">
+<button aria-expanded="false" class="accordion-trigger">
+<div class="accordion-trigger-left">
+<span class="accordion-idx">02</span>
+<span class="accordion-label">Why legal experts say it doesn't hold up</span>
+</div>
+<span class="accordion-tag">Rebuttal</span>
+<div class="accordion-icon"></div>
+</button>
+<div class="accordion-body">
+<div class="accordion-content">
+<p>Lawyers for Climate Action president <strong>Jenny Cooper KC</strong> called it a "kneejerk reaction to legislate over the top of the unanimous Supreme Court decision before it's gone to trial."</p>
+<p>The critical flaw: <strong>the Climate Change Response Act and the ETS do not provide any mechanism for compensation for climate-related harm.</strong> There is no framework for affected people to claim damages from emitters. Smith's case was the only avenue.</p>
+<p>"If they are not responsible for paying then who does? Well, everybody, basically." — Cooper KC</p>
+<p>Over <strong>100 lawyers, climate scientists, and legal academics</strong> signed an open letter attacking the move.</p>
+</div>
+</div>
+</div>
+<div class="accordion reveal">
+<button aria-expanded="false" class="accordion-trigger">
+<div class="accordion-trigger-left">
+<span class="accordion-idx">03</span>
+<span class="accordion-label">The democratic concern</span>
+</div>
+<span class="accordion-tag">Rule of Law</span>
+<div class="accordion-icon"></div>
+</button>
+<div class="accordion-body">
+<div class="accordion-content">
+<p>The retroactive application is what alarmed constitutional lawyers most. The government wasn't just setting future policy — it was <strong>reaching back to cancel a case that had already been approved by the highest court in the country</strong>.</p>
+<p>Green Party co-leader Chloë Swarbrick said the government was using "its dying breaths to remove New Zealanders' right to hold emitters accountable."</p>
+<p>Greenpeace executive director Russel Norman called it a <strong>"shocking abuse of power"</strong> designed to protect large corporations: "They intervened mid-case. It is an outrageous overreach."</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- DIVIDER -->
+<div class="divider reveal">
+<p class="divider-text">
+            Then the documents came out — and the story got <em>much worse</em>.
+        </p>
+</div>
+<!-- SECTION 4: THE SCANDAL -->
+<section class="section">
+<div class="section-header reveal">
+<div class="section-number">04 — The Cover-Up</div>
+<h2 class="section-title">Secret lobbying,<br/>concealed documents</h2>
+<p class="section-intro">
+                Through court-ordered discovery, it emerged that the defendant corporations had secretly 
+                lobbied the Prime Minister's office with a pre-written law to kill the case — 
+                and the documents were concealed from both the court process and official information requests.
+            </p>
+</div>
+<div class="accordion-group">
+<div class="accordion reveal">
+<button aria-expanded="false" class="accordion-trigger">
+<div class="accordion-trigger-left">
+<span class="accordion-idx">01</span>
+<span class="accordion-label">The briefing note</span>
+</div>
+<span class="accordion-tag">Key Document</span>
+<div class="accordion-icon"></div>
+</button>
+<div class="accordion-body">
+<div class="accordion-content">
+<p>In <strong>mid-2024</strong>, members of Fonterra's and Z Energy's government affairs teams each <strong>printed and hand-delivered</strong> a briefing note to a staff member in the Prime Minister's office.</p>
+<p>The document explicitly:</p>
+<ul>
+<li>Explained the "rationale for proceeding with legislation to prevent private litigation" like Smith's case</li>
+<li>Proposed a <strong>specific two-sentence legislative amendment</strong> to the Climate Change Response Act 2002</li>
+<li>Was designed to "resolve the uncertainty and risks posed by private law claims like Mr Smith's"</li>
+</ul>
+<p>In other words: <strong>the defendants in an active court case drafted the law designed to kill that very case, and hand-delivered it to the government.</strong></p>
+</div>
+</div>
+</div>
+<div class="accordion reveal">
+<button aria-expanded="false" class="accordion-trigger">
+<div class="accordion-trigger-left">
+<span class="accordion-idx">02</span>
+<span class="accordion-label">How it was concealed</span>
+</div>
+<span class="accordion-tag">Concealment</span>
+<div class="accordion-icon"></div>
+</button>
+<div class="accordion-body">
+<div class="accordion-content">
+<p>The defendants had been <strong>court-ordered</strong> to release all documents relating to their lobbying efforts by the end of March 2026. The briefing note was <strong>not disclosed until after</strong> Justice Minister Goldsmith publicly announced the law change on 12 May.</p>
+<p>Separately, the <strong>Environmental Law Initiative (ELI)</strong> filed an Official Information Act request in March 2025 specifically asking about meetings, discussions, or conversations regarding the Smith case and any proposed legislative response. They received <strong>"only limited material"</strong> — the briefing note was not included.</p>
+<p>"To see this document emerge later in such an important case is deeply troubling," said ELI's Dr Matt Hall.</p>
+</div>
+</div>
+</div>
+<div class="accordion reveal">
+<button aria-expanded="false" class="accordion-trigger">
+<div class="accordion-trigger-left">
+<span class="accordion-idx">03</span>
+<span class="accordion-label">The PM's office says it doesn't exist</span>
+</div>
+<span class="accordion-tag">Contradiction</span>
+<div class="accordion-icon"></div>
+</button>
+<div class="accordion-body">
+<div class="accordion-content">
+<p>When confronted, the Prime Minister's office stated it had <strong>"no record, no recollection"</strong> of the briefing note.</p>
+<p>This directly contradicts <strong>both Fonterra and Z Energy</strong>, who independently confirmed to RNZ that they had provided the document. Both companies stand by the briefing note.</p>
+<p>PM Luxon said: "Our office have looked into the issue and they've just got no record, no recollection of this from 2024. Obviously there's a dispute there between the two."</p>
+<p><strong>Two corporations confirm hand-delivering a document. The PM's office says it doesn't exist.</strong></p>
+</div>
+</div>
+</div>
+<div class="accordion reveal">
+<button aria-expanded="false" class="accordion-trigger">
+<div class="accordion-trigger-left">
+<span class="accordion-idx">04</span>
+<span class="accordion-label">What's being demanded</span>
+</div>
+<span class="accordion-tag">Accountability</span>
+<div class="accordion-icon"></div>
+</button>
+<div class="accordion-body">
+<div class="accordion-content">
+<p>The Environmental Law Initiative has called for:</p>
+<ul>
+<li>An <strong>Ombudsman inquiry</strong> into the apparent withholding of the document from OIA responses</li>
+<li>A <strong>Solicitor-General review</strong> of the matter</li>
+</ul>
+<p>A formal <strong>complaint has now been laid with the Ombudsman</strong> about the "apparent withholding" of information by the PM's office.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- QUOTE CALLOUT 2 -->
+<div class="callout reveal">
+<blockquote>This is not just about climate change anymore. This is about whether billion-dollar corporations can use their political access to shut down legal challenges they do not want to answer.</blockquote>
+<cite>Mike Smith</cite>
+</div>
+<!-- SECTION 5: WHY IT MATTERS -->
+<section class="section">
+<div class="section-header reveal">
+<div class="section-number">05 — Why It Matters</div>
+<h2 class="section-title">The magnitude</h2>
+</div>
+<div class="impact-grid reveal">
+<div class="impact-card">
+<div class="impact-card-number">01</div>
+<div class="impact-card-title">Separation of Powers</div>
+<div class="impact-card-desc">Parliament retroactively overturned a unanimous Supreme Court decision — the highest court in the country — to prevent a case from going to trial.</div>
+</div>
+<div class="impact-card">
+<div class="impact-card-number">02</div>
+<div class="impact-card-title">Corporate Capture</div>
+<div class="impact-card-desc">The defendants in an active court case appear to have drafted the very legislation the government then adopted to kill that case.</div>
+</div>
+<div class="impact-card">
+<div class="impact-card-number">03</div>
+<div class="impact-card-title">OIA Integrity</div>
+<div class="impact-card-desc">A relevant document was not disclosed in response to a direct Official Information Act request — the public's primary tool for government transparency.</div>
+</div>
+<div class="impact-card">
+<div class="impact-card-number">04</div>
+<div class="impact-card-desc">The only legal pathway for New Zealanders to hold major emitters accountable for climate harm has been legislated out of existence — with no replacement.</div>
+<div class="impact-card-title">Access to Justice</div>
+</div>
+</div>
+</section>
+<!-- FOOTER -->
+<footer class="footer">
+<div class="footer-left">
+<div class="footer-title">This story is still unfolding.</div>
+<div class="footer-text">
+                An Ombudsman complaint has been filed. The legislation has not yet been passed. 
+                This page is an educational resource compiled from reporting by RNZ, court documents, 
+                and legal analysis.
+            </div>
+</div>
+<div class="footer-right">
+            Sources: RNZ, Courts of NZ,<br/>
+            Climate Case Chart, Greenpeace,<br/>
+            Environmental Law Initiative<br/><br/>
+            Last updated: May 2026
+        </div>
+</footer>
+<script>
+        // ─── ACCORDIONS ───
+        document.querySelectorAll('.accordion-trigger').forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const accordion = trigger.parentElement;
+                const body = accordion.querySelector('.accordion-body');
+                const content = body.querySelector('.accordion-content');
+                const isActive = accordion.classList.contains('active');
+
+                // Close all in same group
+                const group = accordion.closest('.accordion-group');
+                group.querySelectorAll('.accordion').forEach(item => {
+                    if (item !== accordion) {
+                        item.classList.remove('active');
+                        item.querySelector('.accordion-trigger').setAttribute('aria-expanded', 'false');
+                        item.querySelector('.accordion-body').style.maxHeight = '0';
+                    }
+                });
+
+                // Toggle current
+                if (isActive) {
+                    accordion.classList.remove('active');
+                    trigger.setAttribute('aria-expanded', 'false');
+                    body.style.maxHeight = '0';
+                } else {
+                    accordion.classList.add('active');
+                    trigger.setAttribute('aria-expanded', 'true');
+                    body.style.maxHeight = content.scrollHeight + 40 + 'px';
+                }
+            });
+        });
+
+        // ─── SCROLL REVEAL ───
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // ─── TOPBAR HIDE ON SCROLL ───
+        let lastScroll = 0;
+        const topbar = document.querySelector('.topbar');
+
+        window.addEventListener('scroll', () => {
+            const current = window.scrollY;
+            if (current > lastScroll && current > 100) {
+                topbar.style.transform = 'translateY(-100%)';
+            } else {
+                topbar.style.transform = 'translateY(0)';
+            }
+            lastScroll = current;
+        });
+    </script>
+</body>
+</html>
